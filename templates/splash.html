@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at center, #0f172a, #020617);
+            color: white;
+        }
+
+        /* 🍎 Fruits */
+        .fruit {
+            position: absolute;
+            top: -100px;
+            animation: fall ease-out forwards;
+        }
+
+        /* 🎯 BIGGER FALL + GROW */
+        @keyframes fall {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(50vh) scale(1.2) rotate(180deg);
+            }
+            80% {
+                transform: translateY(85vh) scale(1.8) rotate(300deg);
+            }
+            90% {
+                transform: translateY(80vh) scale(2) rotate(330deg);
+            }
+            100% {
+                transform: translateY(85vh) scale(1.9) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        /* 🧊 Center Content */
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 44px;
+            background: linear-gradient(90deg, #22c55e, #4ade80, #86efac);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: #22c55e;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+            transform: scale(1.08);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!--  Fruits Script -->
+<script>
+window.onload = function() {
+
+    const fruits = [
+       
+        "{{ url_for('static', filename='fruits/bananaa.png') }}",
+        "{{ url_for('static', filename='fruits/orange.png') }}",
+        "{{ url_for('static', filename='fruits/mango.png') }}",
+        "{{ url_for('static', filename='fruits/pineapple.png') }}",
+        "{{ url_for('static', filename='fruits/straberry.png') }}",
+        "{{ url_for('static', filename='fruits/dragonfruit.png') }}",
+        "{{ url_for('static', filename='fruits/cherry.png') }}",
+         "{{ url_for('static', filename='fruits/pine.png') }}",
+    ];
+
+    for(let i = 0; i < 60; i++) {
+        let img = document.createElement("img");
+        img.src = fruits[Math.floor(Math.random() * fruits.length)];
+        img.className = "fruit";
+
+        img.style.left = Math.random() * 100 + "vw";
+        img.style.animationDuration = (3 + Math.random() * 2) + "s";
+        img.style.animationDelay = Math.random() * 2 + "s";
+
+        /* 🔥 Bigger starting size */
+        img.style.width = (60 + Math.random() * 40) + "px";
+
+        document.body.appendChild(img);
+    }
+};
+</script>
+
+<!-- 🧊 Center -->
+<div class="center">
+    <h1>Freshness Detection System</h1>
+    <button onclick="goApp()">Get Started</button>
+</div>
+
+<script>
+function goApp(){
+    window.location.href = "/";
+}
+</script>
+
+</body>
+</html>

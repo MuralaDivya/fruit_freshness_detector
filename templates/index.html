@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freshness Detector</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: rgb(255, 255, 255);
+            width: 420px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        h2 {
+            color: #111827;
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed #2563eb;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #f1f5ff;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .upload-box:hover {
+            background: #dbeafe;
+            transform: scale(1.03);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        button {
+            margin-top: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e40af;
+            transform: scale(1.05);
+        }
+
+        img {
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 12px;
+            animation: zoomIn 0.5s ease;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            animation: slideUp 0.6s ease;
+        }
+
+        .fresh {
+            color: green;
+        }
+
+        .rotten {
+            color: red;
+        }
+
+        .benefit {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #374151;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2> Food Freshness Detector</h2>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+
+        <label class="upload-box">
+            📂 Click to Upload Image
+            <input type="file" name="image" required>
+        </label>
+
+        <button type="submit">Analyze</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if 'Fresh' in prediction %}fresh{% else %}rotten{% endif %}">
+            {{ prediction }}
+        </div>
+
+        <img src="{{ img_path }}">
+
+        {% if benefit %}
+            <div class="benefit">
+                {{ benefit }}
+            </div>
+        {% endif %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>
